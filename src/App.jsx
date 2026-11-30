@@ -3,10 +3,12 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import PageNotFound from "./lib/PageNotFound";
 import Home from "./pages/Home";
 
-const routerBasename =
-  import.meta.env.BASE_URL === "/"
-    ? "/"
-    : import.meta.env.BASE_URL.replace(/\/$/, "");
+// Vite uses a relative base ("./") for the custom domain and GitHub Pages.
+// React Router, however, needs an absolute pathname; "." causes a blank page.
+const viteBase = import.meta.env.BASE_URL;
+const routerBasename = viteBase.startsWith("/")
+  ? viteBase.replace(/\/$/, "") || "/"
+  : "/";
 
 function App() {
   return (
