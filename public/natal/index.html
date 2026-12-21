@@ -16,8 +16,17 @@
   <meta property="og:description" content="Abra o SMS e receba nossos votos para 2027.">
   <link rel="preload" as="image" href="celular.webp">
   <link rel="stylesheet" href="natal.css">
-  <script defer src="visor.js"></script>
-  <script defer src="natal.js"></script>
+  <script defer src="visor.js?v=2027-2"></script>
+  <script defer src="natal.js?v=2027-2"></script>
+  <style>
+    .replay + .replay { margin-inline-start:14px }
+    [hidden] + #explore { margin-inline-start:0 }
+    @media (max-width:700px) {
+      main:has(.awake) .copy { column-gap:12px }
+      main:has(.awake) .replay { margin:0; font-size:13px }
+      main:has(.awake) .cta:has(~ #forward:not([hidden])) { flex-basis:100% }
+    }
+  </style>
 </head>
 <body>
   <div id="sky" aria-hidden="true"></div>
@@ -31,6 +40,8 @@
       <button class="cta" id="start">Clique aqui para receber sua mensagem</button>
       <div class="hint" id="hint">Uma dose de nostalgia para dar boas-vindas a 2027.</div>
       <button class="replay" id="again" hidden>Reler o SMS</button>
+      <button class="replay" id="explore">Menu do celular</button>
+      <button class="replay" id="forward" hidden>Encaminhar</button>
     </section>
     <div class="phone" role="group" aria-label="Celular retrô interativo do LAB 8792">
       <div class="handset">

@@ -157,5 +157,33 @@ const visor = (() => {
       center('Com carinho, LAB 8792.',58.5,.84,98)+buttons('Repetir','Voltar'),
       'Feliz Natal e um ótimo 2027! Com carinho, LAB 8792.');
   }
-  return {home,received,menu,inbox,sms,letter,card};
+  function contact() {
+    const avatar='<path d="M48 16h8v2h2v8h-2v2h-8v-2h-2v-8h2zM44 30h16v2h4v5H40v-5h4z"/>';
+    show(center('Contatos',2,1.08)+divider(12)+avatar+center('LAB 8792',40,1.4)+
+      center('54 99702-8792',54,1.14)+buttons('WhatsApp','Voltar'),
+      'LAB 8792, 54 99702-8792. Selecione para abrir o WhatsApp ou use a tecla verde para ligar.');
+  }
+  function snake(mode,body,food,score,best) {
+    const playing=mode==='game';
+    let art=type('Pts '+score,2,2,1)+type('Max '+best,102,2,1,'right');
+    if (playing) {
+      art+=divider(11);
+      body.forEach(([x,y],i)=>{
+        art+=box(2+x*5,12+y*5,i?4:5,i?4:5);
+      });
+      const [x,y]=food;
+      art+='<g transform="translate('+(2+x*5)+' '+(12+y*5)+')">'+
+        '<path class="light" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/></g>';
+    } else {
+      const title={ready:'Cobrinha',paused:'Pausa',over:'Fim de jogo',won:'Você venceu!'}[mode];
+      art+=divider(12)+center(title,17,1.45);
+      if (mode==='ready') {
+        art+='<path d="M27 34h22v8h10v-8h12v-1h6v6h-6v-1h-8v8H45v-8H27z"/>'+
+          center('2  4  6  8',53,1.1);
+      } else art+=center(score+(score===1?' ponto':' pontos'),37,1.25)+center('Recorde: '+best,53,1);
+    }
+    const action=playing?'Pausa':mode==='paused'?'Continuar':'Jogar';
+    show(art+buttons(action,'Voltar'),'Cobrinha. '+score+(score===1?' ponto. ':' pontos. ')+action);
+  }
+  return {home,received,menu,inbox,sms,letter,card,contact,snake};
 })();
