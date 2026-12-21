@@ -1,0 +1,139 @@
+* { box-sizing: border-box }
+:root { color-scheme:dark }
+body {
+  margin:0; min-height:100svh; overflow-x:clip; position:relative;
+  font-family:Arial, sans-serif; color:#f4edd8; background:#092b27;
+  background-image:radial-gradient(ellipse at 75% 30%,#23574a80,transparent 55%);
+}
+main {
+  min-height:100svh; max-width:1080px; margin:auto; display:flex; align-items:center;
+  justify-content:space-around; gap:60px; padding:42px 35px; position:relative;
+}
+.copy { max-width:430px; z-index:1 }
+.lab-logo {
+  display:block; width:170px; height:auto; margin-bottom:35px;
+  filter:brightness(0) invert(88%) sepia(18%) saturate(540%) hue-rotate(350deg);
+}
+.eyebrow { font-size:12px; letter-spacing:4px; color:#cfb57d; text-transform:uppercase }
+h1 { max-width:400px; font:normal clamp(42px,5.5vw,70px)/1.04 Georgia,serif; letter-spacing:-2px; margin:24px 0 }
+h1 em { color:#d9bd82 }
+p { color:#b7c7bc; line-height:1.7; font-size:17px }
+button {
+  color:inherit; font-family:inherit; cursor:pointer; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent; appearance:none; background:none; border:none; padding:0;
+}
+button:focus-visible { outline:3px solid #fff; outline-offset:5px }
+.cta {
+  background:#eed9a7; border-radius:6px; padding:18px 25px; color:#163d32;
+  font-weight:bold; font-size:16px; box-shadow:0 5px 20px #0002; transition:background .2s;
+}
+.cta:hover { background:#f8e6b9 }
+.cta:active { transform:translateY(1px) }
+.hint { font-size:13px; letter-spacing:.3px; margin-top:18px; line-height:1.45 }
+.replay { color:#d9bd82; padding:15px 0; font-size:14px }
+.replay:hover { text-decoration:underline }
+.mute {
+  position:absolute; top:20px; right:22px; background:transparent; z-index:3;
+  color:#c3d1c7; border:1px solid #73988a66; padding:9px 13px;
+  border-radius:30px; font-size:13px;
+}
+footer {
+  position:absolute; left:0; right:0; bottom:15px; padding:0 10px; line-height:1.4;
+  text-align:center; color:#8da99b; font-size:11px; letter-spacing:2px; text-transform:uppercase;
+}
+.assist { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+#sky { position:fixed; inset:0; overflow:hidden; pointer-events:none }
+.spark { position:absolute; color:#dfc994; opacity:.35; animation:fall linear infinite }
+@keyframes fall { from{transform:translateY(-30px)} to{transform:translateY(105vh)} }
+
+/* The photo has a 640 × 1536 visible body on a 1024 × 1536 transparent canvas. */
+.phone {
+  position:relative; width:clamp(230px,calc((100svh - 92px) / 2.4),286px);
+  aspect-ratio:640 / 1536; flex:none; transform:rotate(-3deg); isolation:isolate;
+  user-select:none; -webkit-user-select:none; scroll-margin-block:20px;
+}
+.phone::before {
+  content:""; position:absolute; width:77%; height:5%; bottom:-2%;
+  left:17%; border-radius:50%; background:#000a; filter:blur(19px);
+}
+.handset { position:absolute; width:160%; height:100%; left:-30%; top:0; pointer-events:none }
+.case,.badge { display:block; position:absolute; height:auto; pointer-events:none }
+.case {
+  inset:0; width:100%;
+  filter:drop-shadow(3px 3px 2px #020d0c65) drop-shadow(18px 23px 21px #03141296) saturate(.74);
+}
+.badge { width:24%; top:18.6%; left:38%; mix-blend-mode:multiply }
+#screen {
+  position:absolute; left:28.71%; top:24.96%; width:42.58%; height:21.98%;
+  border-radius:2% / 2.6%; overflow:hidden; pointer-events:auto;
+  box-shadow:inset 0 0 6px #27320f66;
+  background:radial-gradient(ellipse at 52% 38%,#d0e89e5e,#889f514f 90%);
+  color:#1d3214;
+}
+#screen::before,#screen::after { content:""; position:absolute; inset:0; pointer-events:none }
+#screen::before { background:#68784839; transition:opacity 320ms }
+.awake #screen::before { opacity:0 }
+#screen::after {
+  background:linear-gradient(120deg,#fff2 0%,#fff0 35%,#fff0 72%,#ffffed18),
+    linear-gradient(90deg,#364c1814 1px,transparent 1px),linear-gradient(#364c180e 1px,transparent 1px);
+  background-size:100% 100%,calc(100% / 104) 100%,100% calc(100% / 80);
+}
+#lcd {
+  position:absolute; inset:1.5%; width:97%; height:97%; display:block;
+  fill:currentColor; filter:drop-shadow(.45px .75px 0 #23350b2f);
+}
+.key {
+  pointer-events:auto; position:absolute; border-radius:18%; transform:translate(-50%,-50%) rotate(var(--tilt));
+}
+.key:focus-visible { outline:2px solid #18332c; outline-offset:-2px }
+.key.lit,.key:active { background:radial-gradient(ellipse,#fcffeee6,transparent 75%); mix-blend-mode:overlay }
+.key.lit::before,.key:active::before { content:""; position:absolute; inset:18%; background:#f6ffd2; filter:blur(6px); opacity:.5 }
+@media (hover:hover) {
+  .key:hover { background:radial-gradient(ellipse,#fffffe38,transparent 75%) }
+}
+.star { animation:glimmer 2.3s ease-in-out infinite }
+.light { animation:glimmer 1.95s ease-in-out infinite alternate }
+.light.b { animation-delay:-1.1s }
+@keyframes glimmer { 0%,40%,100% { opacity:1 } 65% { opacity:.55 } }
+.cursor { animation:blink .8s steps(2,end) infinite }
+@keyframes blink { 50% { opacity:.15 } }
+@media (max-width:850px) and (min-width:701px) {
+  main { gap:35px; padding:62px 32px }
+  .phone { width:min(32.5vw,260px) }
+  .eyebrow { letter-spacing:2.2px }
+  .cta { padding:17px 16px }
+}
+@media (max-width:700px) {
+  main { flex-direction:column; gap:26px; padding:53px 20px 32px; justify-content:center }
+  .copy { text-align:center; text-wrap:balance }
+  .lab-logo { width:135px; margin:0 auto 21px }
+  h1 { font-size:40px; margin:12px auto }
+  p { font-size:15px; margin:10px 0 17px; line-height:1.52 }
+  .eyebrow { font-size:10px; letter-spacing:clamp(1px,.6vw,3px) }
+  .phone { width:clamp(224px,min(66vw,34svh),269px); transform:rotate(-2deg) }
+  .hint { margin:10px 0 0; font-size:12px }
+  footer { position:static; padding:0 16px 20px; font-size:10px; letter-spacing:1.5px }
+  .mute { top:11px; right:12px; font-size:12px }
+  .cta { padding:15px 12px; font-size:clamp(14px,3.95vw,16px) }
+  .replay { padding-bottom:0 }
+  /* Let the phone take the full height once the invitation opens. */
+  main:has(.awake) {
+    min-height:calc(100svh - 45px); padding:61px 14px 18px; gap:16px;
+  }
+  main:has(.awake) .copy {
+    width:100%; display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    column-gap:16px; row-gap:9px;
+  }
+  main:has(.awake) .lab-logo { position:absolute; left:18px; top:17px; width:116px }
+  main:has(.awake) :is(.eyebrow,h1,p) { display:none }
+  main:has(.awake) .hint { order:3; flex-basis:100%; margin:0; font-size:12px; letter-spacing:0 }
+  main:has(.awake) .replay { padding:11px 0 }
+  main:has(.awake) .cta { padding:12px 17px }
+  .phone.awake { width:clamp(198px,min(76vw,calc((100svh - 208px) / 2.4)),305px) }
+  main:has(.awake) + footer { min-height:45px; padding:4px 10px 13px; text-wrap:balance }
+}
+@media (prefers-reduced-motion:reduce) {
+  .spark,.star,.light,.cursor { animation:none }
+  .spark { display:none }
+  #screen::before { transition:none }
+}

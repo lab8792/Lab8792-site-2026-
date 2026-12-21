@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b27">
+  <title>LAB 8792 — Feliz Natal e um ótimo 2027</title>
+  <meta name="description" content="Um Natal com a nostalgia dos bons tempos. Abra sua mensagem para 2027.">
+  <link rel="canonical" href="https://www.lab8792.com.br/natal/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LAB 8792">
+  <meta property="og:url" content="https://www.lab8792.com.br/natal/">
+  <meta property="og:title" content="O LAB 8792 tem uma mensagem de Natal pra você">
+  <meta property="og:description" content="Abra o SMS e receba nossos votos para 2027.">
+  <link rel="preload" as="image" href="celular.webp">
+  <link rel="stylesheet" href="natal.css">
+  <script defer src="visor.js"></script>
+  <script defer src="natal.js"></script>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <button class="mute" id="sound" aria-label="Som" aria-pressed="true">Som ligado ♪</button>
+  <main>
+    <section class="copy">
+      <img class="lab-logo" src="lab8792.svg" width="170" height="36" alt="LAB 8792">
+      <div class="eyebrow">Natal • Bons tempos • Novos começos</div>
+      <h1>Tem uma mensagem<br><em>pra você.</em></h1>
+      <p>Boas conexões fazem parte da nossa história.<br>E você faz parte da nossa. Esta mensagem é para você.</p>
+      <button class="cta" id="start">Clique aqui para receber sua mensagem</button>
+      <div class="hint" id="hint">Uma dose de nostalgia para dar boas-vindas a 2027.</div>
+      <button class="replay" id="again" hidden>Reler o SMS</button>
+    </section>
+    <div class="phone" role="group" aria-label="Celular retrô interativo do LAB 8792">
+      <div class="handset">
+        <img class="case" src="celular.webp" width="1024" height="1536" fetchpriority="high" alt="" draggable="false">
+        <img class="badge" src="lab8792.svg" width="90" height="19" alt="LAB 8792" draggable="false">
+        <button id="screen" aria-label="Abrir mensagem de Natal">
+          <svg id="lcd" viewBox="0 0 104 80" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </button>
+        <div id="keypad" role="group" aria-label="Teclado do celular"></div>
+      </div>
+      <div class="assist" role="status" id="spoken" aria-atomic="true"></div>
+    </div>
+  </main>
+  <footer>LAB 8792 • Boas conexões. Novas histórias. 2027.</footer>
+</body>
+</html>
